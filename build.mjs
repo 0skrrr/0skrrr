@@ -100,6 +100,45 @@ card('skills', skillY + 66, `Skills: ${config.skills.join(', ')}`, null, () => s
 <rect x="${x}" y="${y}" width="${w}" height="38" class="ground line" stroke-width="1"/>
 <text x="${x + 14}" y="${y + 25}" font-size="17" font-weight="600" textLength="${w - 28}" lengthAdjust="spacingAndGlyphs">${esc(skill)}</text>`).join(''))
 
+// Education: the portfolio's panel. An ink card (accent top rule) with the schools, and the friends
+// orbiting it as chips on hand-placed slots, each tied to the card by a thin line.
+band('04', 'Education')
+const edu = config.education
+const EH = 800, CX = WIDTH / 2, CY = EH / 2, CARD_W = 340, CARD_H = 64 + 34 + edu.schools.length * 52 + 44
+// Friends sit evenly round an ellipse, alternating near and far (the portfolio's loose orbit) so neighbours never overlap.
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+const chips = []
+edu.friends.forEach((f, i) => {
+  const angle = (i / edu.friends.length) * Math.PI * 2 - Math.PI / 2, reach = i % 2 ? 0.74 : 1
+  const w = 36 + 14 + Math.max(textWidth(f.name, 13.5), f.role ? textWidth(f.role, 11.5) : 0, textWidth('FRIEND', 9, 0.16)) + 30
+  // Walk along the spoke (outward, then inward if the edge is hit) until the chip clears the card and earlier chips.
+  const clash = (x, y) => (Math.abs(x - CX) < CARD_W / 2 + w / 2 + 18 && Math.abs(y - CY) < CARD_H / 2 + 26 + 18)
+    || chips.some((c) => Math.abs(x - c.x) < (w + c.w) / 2 + 10 && Math.abs(y - c.y) < 52 + 10)
+  const at = (k) => [Math.min(Math.max(CX + Math.cos(angle) * 340 * k, 16 + w / 2), WIDTH - 16 - w / 2), Math.min(Math.max(CY + Math.sin(angle) * 350 * k, 34), EH - 34)]
+  const tries = [...Array(40)].flatMap((_, n) => [reach + n * 0.02, reach - n * 0.02]).filter((k) => k > 0.4 && k < 1.5)
+  const [x, y] = at(tries.find((k) => !clash(...at(k))) ?? reach)
+  chips.push({ ...f, x, y, w })
+})
+card('education', EH, `${edu.kicker}: ${edu.schools.map((s) => `${s.school} (${s.field}, ${s.years})`).join(', ')}. ${edu.caption} ${edu.friends.map((f) => f.name).join(', ')}.`, config.site, () => `
+${chips.map((c) => `<line x1="${CX}" y1="${CY}" x2="${c.x}" y2="${c.y}" class="line" stroke-width="1" opacity="0.35"/>`).join('')}
+<g transform="translate(${CX - CARD_W / 2} ${CY - CARD_H / 2})">
+<rect width="${CARD_W}" height="${CARD_H}" class="ink"/><rect width="${CARD_W}" height="4" class="accent"/>
+<text x="${CARD_W / 2}" y="40" class="cap on-ink" text-anchor="middle" opacity="0.7">${esc(edu.kicker.toUpperCase())}</text>
+<text x="${CARD_W / 2 + 4}" y="78" font-size="26" font-weight="700" letter-spacing="8" class="on-ink" text-anchor="middle">EDUCATION</text>
+${edu.schools.map((s, i) => { const y = 106 + i * 52; return `<line x1="28" x2="${CARD_W - 28}" y1="${y}" y2="${y}" stroke="#ebe3d0" stroke-opacity="0.35"/>
+<text x="28" y="${y + 22}" font-size="12.5" font-weight="600" letter-spacing="1" class="on-ink">${esc(s.years)}</text>
+<text x="132" y="${y + 22}" font-size="15" font-weight="700" class="on-ink">${esc(s.school)}</text>
+<text x="132" y="${y + 41}" font-size="13" class="on-ink" opacity="0.7">${esc(s.field)}</text>` }).join('')}
+<text x="${CARD_W / 2}" y="${CARD_H - 22}" font-size="12.5" class="on-ink" opacity="0.75" text-anchor="middle">${esc(edu.caption)}</text>
+</g>
+${chips.map((c) => { const x0 = c.x - c.w / 2, y0 = c.y - 26; return `<g transform="translate(${x0} ${y0})">
+<rect x="0.5" y="0.5" width="${c.w}" height="52" class="ground line" stroke-width="1"/>
+<rect x="8" y="8" width="36" height="36" class="ink"/><rect x="5" y="5" width="42" height="42" fill="none" class="line" stroke-width="1"/>
+<text x="26" y="31" font-size="12" font-weight="700" letter-spacing="0.6" class="on-ink" text-anchor="middle">${esc(initials(c.name))}</text>
+<text x="58" y="${c.role ? 18 : 22}" font-size="9" font-weight="700" letter-spacing="1.4" opacity="0.6">FRIEND</text>
+<text x="58" y="${c.role ? 33 : 39}" font-size="13.5" font-weight="700">${esc(c.name)}</text>
+${c.role ? `<text x="58" y="46" font-size="11.5" opacity="0.65">${esc(c.role)}</text>` : ''}</g>` }).join('')}`)
+
 card('footer', 110, `Full portfolio with case studies at oskrrr.dev`, config.site, () => `
 <line x1="40" x2="${WIDTH - 40}" y1="20.5" y2="20.5" class="line" stroke-width="1"/>
 <text x="40" y="74" font-size="34" font-weight="700" letter-spacing="1.5">oskrrr.dev<tspan class="accent">.</tspan></text>
