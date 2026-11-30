@@ -150,55 +150,68 @@
     "friends": [
       {
         "name": "Adris Han",
-        "role": "Web designer"
+        "role": "Web designer",
+        "avatar": "https://github.com/adris-h.png?size=96"
       },
       {
         "name": "Alex Petrůj",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/Izitaooo.png?size=96"
       },
       {
         "name": "Kryštof Rolenc",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/kriztovv.png?size=96"
       },
       {
         "name": "Cassie",
-        "role": "Crazy backend person"
+        "role": "Crazy backend person",
+        "avatar": "https://github.com/the-casual-npc.png?size=96"
       },
       {
         "name": "Matyáš Nagy",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/TomioMan.png?size=96"
       },
       {
         "name": "Vilém Částka",
-        "role": "The AI Engineer"
+        "role": "The AI Engineer",
+        "avatar": "https://github.com/Vilem23.png?size=96"
       },
       {
         "name": "Adam Záhoř",
-        "role": "The Hesitant"
+        "role": "The Hesitant",
+        "avatar": "https://github.com/JustPurpleCZ.png?size=96"
       },
       {
         "name": "David Hrbáček",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/David-Hrb.png?size=96"
       },
       {
         "name": "Dominik Tomeček",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/Dravlix.png?size=96"
       },
       {
         "name": "Max Bělunek",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/maxikbe.png?size=96"
       },
       {
         "name": "Vojtěch Úšela",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/vojtaucz.png?size=96"
       },
       {
         "name": "Jáchyym",
-        "role": "The Musician"
+        "role": "The Musician",
+        "avatar": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e0a3fff80adf3cbe7977c7f2"
       },
       {
         "name": "Tereza Mrázová",
-        "role": ""
+        "role": "",
+        "avatar": "https://github.com/Terez666.png?size=96"
       }
     ]
   }
